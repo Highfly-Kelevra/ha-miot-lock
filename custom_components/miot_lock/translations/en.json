@@ -1,0 +1,60 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "All supported locks are already set up.",
+      "model_unsupported": "Your lock isn't supported yet: {models}. Adding it takes one small file, see {url}.",
+      "no_lock": "Xiaomi Miot is set up, but it has no lock. Check in Xiaomi Miot whether the lock is filtered out.",
+      "xiaomi_miot_missing": "Set up the Xiaomi Miot integration with your Xiaomi account first. MIoT Lock uses its connection."
+    },
+    "step": {
+      "user": {
+        "data": {
+          "allow_unlock": "Allow unlocking",
+          "identifier": "Lock"
+        },
+        "data_description": {
+          "allow_unlock": "If this is off, Home Assistant can lock the door but never unlock it. You can change it later.",
+          "identifier": "Locks that Xiaomi Miot already knows."
+        },
+        "title": "Add a lock"
+      }
+    }
+  },
+  "exceptions": {
+    "door_open": {
+      "message": "{name} wasn't locked because the door is open."
+    },
+    "model_missing": {
+      "message": "There is no definition for {model}. If you wrote your own, check the miot_lock folder and the log."
+    },
+    "not_confirmed": {
+      "message": "Xiaomi accepted the command, but {name} hasn't confirmed it. Check the door."
+    },
+    "state_unknown": {
+      "message": "{name} doesn't report whether it is locked, so nothing was sent."
+    },
+    "unlock_not_allowed": {
+      "message": "Unlocking is turned off in the options of MIoT Lock."
+    },
+    "unlock_unsupported": {
+      "message": "This lock model can't be unlocked remotely."
+    },
+    "unreachable": {
+      "message": "{name} can't be reached through Xiaomi Miot right now."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "allow_unlock": "Allow unlocking",
+          "scan_interval": "Read the lock every"
+        },
+        "data_description": {
+          "allow_unlock": "If this is off, Home Assistant can lock the door but never unlock it.",
+          "scan_interval": "Only for changes made at the door or in the app. After a command the lock is read right away."
+        }
+      }
+    }
+  }
+}

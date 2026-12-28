@@ -1,0 +1,60 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Alle unterstützten Schlösser sind bereits eingerichtet.",
+      "model_unsupported": "Dein Schloss wird noch nicht unterstützt: {models}. Dafür braucht es nur eine kleine Datei, siehe {url}.",
+      "no_lock": "Xiaomi Miot ist eingerichtet, kennt aber kein Schloss. Prüfe dort, ob das Schloss ausgefiltert ist.",
+      "xiaomi_miot_missing": "Richte zuerst die Integration Xiaomi Miot mit deinem Xiaomi-Konto ein. MIoT Lock nutzt deren Verbindung."
+    },
+    "step": {
+      "user": {
+        "data": {
+          "allow_unlock": "Entriegeln erlauben",
+          "identifier": "Schloss"
+        },
+        "data_description": {
+          "allow_unlock": "Ist das ausgeschaltet, kann Home Assistant die Tür nur verriegeln, nie entriegeln. Du kannst es später ändern.",
+          "identifier": "Schlösser, die Xiaomi Miot bereits kennt."
+        },
+        "title": "Schloss hinzufügen"
+      }
+    }
+  },
+  "exceptions": {
+    "door_open": {
+      "message": "{name} wurde nicht verriegelt, weil die Tür offen ist."
+    },
+    "model_missing": {
+      "message": "Für {model} gibt es keine Definition. Falls du eine eigene geschrieben hast, prüfe den Ordner miot_lock und das Protokoll."
+    },
+    "not_confirmed": {
+      "message": "Xiaomi hat den Befehl angenommen, aber {name} hat ihn nicht bestätigt. Schau nach der Tür."
+    },
+    "state_unknown": {
+      "message": "{name} meldet nicht, ob es verriegelt ist. Deshalb wurde nichts gesendet."
+    },
+    "unlock_not_allowed": {
+      "message": "Entriegeln ist in den Optionen von MIoT Lock ausgeschaltet."
+    },
+    "unlock_unsupported": {
+      "message": "Dieses Schlossmodell lässt sich nicht aus der Ferne entriegeln."
+    },
+    "unreachable": {
+      "message": "{name} ist über Xiaomi Miot gerade nicht erreichbar."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "allow_unlock": "Entriegeln erlauben",
+          "scan_interval": "Schloss abfragen alle"
+        },
+        "data_description": {
+          "allow_unlock": "Ist das ausgeschaltet, kann Home Assistant die Tür nur verriegeln, nie entriegeln.",
+          "scan_interval": "Nur für Änderungen an der Tür oder in der App. Nach einem Befehl wird das Schloss sofort abgefragt."
+        }
+      }
+    }
+  }
+}

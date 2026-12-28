@@ -1,0 +1,40 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Home Assistant ${{ matrix.home-assistant }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - home-assistant: "2026.10"
+            python: "3.14"
+            install: --requirement requirements-test.txt
+            lint: true
+          # The oldest version that the integration supports
+          - home-assistant: "2025.12"
+            python: "3.13"
+            install: >-
+              pytest-homeassistant-custom-component==0.13.301
+              --constraint https://raw.githubusercontent.com/home-assistant/core/2025.12.4/homeassistant/package_constraints.txt
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install Home Assistant and the test tools
+        run: pip install ${{ matrix.install }}
+      - name: Run the tests
+        run: pytest
+      - name: Check the code style
+        if: matrix.lint
+        run: ruff check . && ruff format --check .

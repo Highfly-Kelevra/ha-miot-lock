@@ -1,0 +1,27 @@
+name: New lock
+description: Your lock isn't supported yet.
+title: "New lock: "
+labels: [enhancement]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      description: The setup dialog of MIoT Lock shows it, for example loock.lock.fcl201.
+    validations:
+      required: true
+  - type: input
+    id: product
+    attributes:
+      label: Name of the product
+  - type: textarea
+    id: tried
+    attributes:
+      label: What have you found out so far?
+      description: "Numbers from https://home.miot-spec.com, or your YAML file. CONTRIBUTING.md explains how to look them up."
+  - type: checkboxes
+    id: test
+    attributes:
+      label: Testing
+      options:
+        - label: I have this lock and can try things out.

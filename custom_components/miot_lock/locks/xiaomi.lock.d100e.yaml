@@ -1,0 +1,30 @@
+# Sold in Europe as BHR07XDGL. All numbers: https://home.miot-spec.com/spec/xiaomi.lock.d100e
+model: xiaomi.lock.d100e
+name: Xiaomi Self-Install Smart Lock
+tested: true
+
+state: # lock-information / lock-state
+  siid: 19
+  piid: 12
+  locked: [0]
+  unlocked: [1, 2] # 2: the bolt is in, only the latch holds the door
+
+door: # door / door-state (1 = closed, 2 = no door sensor)
+  siid: 20
+  piid: 1
+  open: [0]
+
+secret: # get-lockmsg: the first value it returns is a code that works once
+  siid: 18
+  aiid: 10
+  index: 0
+
+lock: # remote-lock
+  siid: 18
+  aiid: 3
+  params: [$secret]
+
+unlock: # remote-unlock-e
+  siid: 18
+  aiid: 1
+  params: [$secret]

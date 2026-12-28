@@ -1,0 +1,28 @@
+name: Bug report
+description: Something doesn't work with a supported lock.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Lock model
+      placeholder: xiaomi.lock.d100e
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions of Home Assistant, Xiaomi Miot and MIoT Lock
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: "Settings → Devices & services → MIoT Lock → ⋮ → Download diagnostics. The file contains no codes and no account details."

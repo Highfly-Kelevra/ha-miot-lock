@@ -1,0 +1,14 @@
+{
+  "domain": "miot_lock",
+  "name": "MIoT Lock",
+  "after_dependencies": ["xiaomi_miot"],
+  "categories": ["security_safety.locks_access"],
+  "codeowners": ["@Highfly-Kelevra"],
+  "config_flow": true,
+  "connectivity": ["cloud"],
+  "documentation": "https://github.com/Highfly-Kelevra/ha-miot-lock",
+  "integration_type": "device",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/Highfly-Kelevra/ha-miot-lock/issues",
+  "version": "0.1.0"
+}
