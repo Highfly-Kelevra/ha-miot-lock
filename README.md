@@ -11,7 +11,7 @@ Lock and unlock Xiaomi door locks from Home Assistant, with a real `lock` entity
 
 [Xiaomi Miot](https://github.com/al-one/hass-xiaomi-miot) and the official [Xiaomi Home](https://github.com/XiaoMi/ha_xiaomi_home) integration show the sensors of these locks, but neither has a lock entity. The unlock buttons of Xiaomi Home end in "number of action parameters does not match" ([#1779](https://github.com/XiaoMi/ha_xiaomi_home/issues/1779)), because the lock expects a one-time code with every command.
 
-MIoT Lock fetches that code, sends the command and waits until the lock confirms it. You get a normal lock that works in dashboards, automations and with voice assistants.
+MIoT Lock fetches that code, sends the command and waits until the lock confirms it. You get a normal lock that works in dashboards and automations, and with voice assistants.
 
 ## Supported locks
 
