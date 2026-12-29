@@ -44,6 +44,7 @@ class FakeXiaomi:
         # What a test can break
         self.refuse = 0  # how many of the next commands are refused
         self.refuse_but_move = False
+        self.motor_delay = 0.0  # how long the motor needs after that, in seconds
         self.no_codes = False
         self.motor_stuck = False
         self.reads_fail_after_command = False
@@ -97,7 +98,7 @@ class FakeXiaomi:
         if self.refuse:
             self.refuse -= 1
             if self.refuse_but_move:
-                self._turn(command)
+                asyncio.get_running_loop().call_later(self.motor_delay, self._turn, command)
             return {"code": -704220043}
         self._turn(command)
         return {"code": 0, "out": [1, ""]}

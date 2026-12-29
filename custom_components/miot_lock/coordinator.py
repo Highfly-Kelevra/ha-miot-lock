@@ -93,13 +93,17 @@ class MiotLockCoordinator(DataUpdateCoordinator[LockState]):
                 self._show_moving(None)
 
     async def _async_move_and_confirm(self, action: Action, locked: bool) -> None:
-        """Send the command. Repeat it only if it was refused and nothing moved."""
+        """Send the command. Repeat it only if it failed and nothing moved."""
         for attempt in range(1, ATTEMPTS + 1):
+            sent = False
             try:
-                await self._async_send(action)
+                code = await self._async_get_code()
+                sent = True
+                await self.bridge.async_run(action, code)
             except MiotError as err:
-                # The answer can get lost on the way back, so look before trying again.
-                moved = await self._async_wait_for(locked, timeout=0)
+                # An error doesn't prove that nothing happens: the answer can get lost on the
+                # way back. So the motor gets as much time as after an accepted command.
+                moved = await self._async_wait_for(locked, CONFIRM_TIMEOUT if sent else 0)
                 if moved:
                     return
                 if moved is None or attempt == ATTEMPTS:
@@ -113,16 +117,16 @@ class MiotLockCoordinator(DataUpdateCoordinator[LockState]):
             # has to look at the door. Sending it again could turn the key twice.
             raise self._error("not_confirmed")
 
-    async def _async_send(self, action: Action) -> None:
-        """Send one command, with a fresh one-time code if the lock wants one."""
-        code: str | None = None
-        if (source := self.definition.secret) is not None:
-            output = await self.bridge.async_run(source)
-            if len(output) <= self.definition.secret_index or not (
-                code := output[self.definition.secret_index]
-            ):
-                raise MiotError("The lock didn't hand out a one-time code")
-        await self.bridge.async_run(action, code)
+    async def _async_get_code(self) -> str | None:
+        """Get a fresh one-time code if the lock wants one with each command."""
+        if (source := self.definition.secret) is None:
+            return None
+        output = await self.bridge.async_run(source)
+        if len(output) <= self.definition.secret_index or not (
+            code := output[self.definition.secret_index]
+        ):
+            raise MiotError("The lock didn't hand out a one-time code")
+        return code
 
     async def _async_wait_for(self, locked: bool, timeout: float) -> bool | None:
         """Watch the lock until it reports the position or the time is up.

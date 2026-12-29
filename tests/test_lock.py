@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 from dataclasses import replace
+from unittest.mock import patch
 
 import pytest
 from homeassistant.components.lock import DOMAIN as LOCK_DOMAIN, LockState
@@ -204,14 +205,30 @@ async def test_gives_up_after_three_attempts(
     assert hass.states.get(LOCK).state == LockState.LOCKED
 
 
+@pytest.mark.parametrize("motor_delay", [0, 0.03])
 async def test_no_retry_if_it_moved_after_all(
-    hass: HomeAssistant, xiaomi: FakeXiaomi, entry: MockConfigEntry
+    hass: HomeAssistant, xiaomi: FakeXiaomi, entry: MockConfigEntry, motor_delay: float
 ) -> None:
-    """An error doesn't prove that nothing happened."""
+    """An error doesn't prove that nothing happens, and the motor takes its time."""
     await setup(hass, entry)
-    xiaomi.refuse, xiaomi.refuse_but_move = 1, True
+    xiaomi.refuse, xiaomi.refuse_but_move, xiaomi.motor_delay = 1, True, motor_delay
     await command(hass, "unlock")
     assert xiaomi.commands == ["unlock"]
+    assert hass.states.get(LOCK).state == LockState.UNLOCKED
+
+
+async def test_no_waiting_if_nothing_was_sent(
+    hass: HomeAssistant, xiaomi: FakeXiaomi, entry: MockConfigEntry
+) -> None:
+    """Without a code there is no command, so nothing can move."""
+    await setup(hass, entry)
+    xiaomi.no_codes = True
+    with (
+        patch("custom_components.miot_lock.coordinator.CONFIRM_TIMEOUT", 60),
+        pytest.raises(HomeAssistantError, match="one-time code"),
+    ):
+        async with asyncio.timeout(5):
+            await command(hass, "unlock")
 
 
 async def test_no_retry_if_the_position_is_unknown(

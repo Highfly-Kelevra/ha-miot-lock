@@ -50,7 +50,7 @@ The lock entity appears on the device that Xiaomi Miot created.
 
 These locks turn the key for you, so a command at the wrong moment has consequences.
 
-- **Never twice.** If you unlock a door that is already unlocked, the motor pulls the latch and the door springs open. MIoT Lock therefore reads the lock before every command and sends nothing if the bolt is already where it should be.
+- **Never twice.** If you unlock a door that is already unlocked, the motor pulls the latch and the door springs open. MIoT Lock therefore reads the lock before every command and sends nothing if the bolt is already where it should be. If a command fails, it watches the lock for another 30 seconds before it tries again, because the motor may just be slow.
 - **Not while the door is open.** The bolt would hit the frame.
 - **Unlocking is off** until you allow it, during setup or later in the options.
 - **No guessing.** If the lock doesn't report its position, nothing is sent. If it doesn't confirm a command within 30 seconds, the action fails, so your automation can react.
