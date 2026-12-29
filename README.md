@@ -29,7 +29,7 @@ You need Home Assistant 2025.12 or newer and the [Xiaomi Miot](https://github.co
 
    [![Open this repository in your Home Assistant](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=Highfly-Kelevra&repository=ha-miot-lock&category=integration)
 
-   You can also do it by hand: **Settings → Marketplace → Add from link**, then enter `Highfly-Kelevra/ha-miot-lock`.
+   You can also open **Settings → Marketplace** yourself and search for **MIoT Lock**.
 
 2. Install **MIoT Lock** and restart Home Assistant.
 
